@@ -69,7 +69,8 @@ class MainActivity : ComponentActivity() {
 fun MainScreen(modifier: Modifier = Modifier) {
     //ClickDemo(modifier)
     //TapPressDemo(modifier)
-    DragDemo(modifier)
+    //DragDemo(modifier)
+    PointerInputDrag(modifier)
 }
 
 @Preview(showBackground = true)
@@ -146,6 +147,26 @@ fun DragDemo(modifier: Modifier = Modifier) {
                         xOffset += distance
                     }
                 )
+        )
+    }
+}
+
+@Composable
+fun PointerInputDrag(modifier: Modifier = Modifier) {
+    Box(modifier = modifier.fillMaxSize()) {
+        var xOffset by remember { mutableStateOf(0f) }
+        var yOffset by remember { mutableStateOf(0f) }
+        Box(
+            Modifier
+                .offset { IntOffset(xOffset.roundToInt(), yOffset.roundToInt()) }
+                .background(Color.Blue)
+                .size(100.dp)
+                .pointerInput(Unit) {
+                    detectDragGestures { _, distance ->
+                        xOffset += distance.x
+                        yOffset += distance.y
+                    }
+                }
         )
     }
 }
